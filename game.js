@@ -1,6 +1,6 @@
 import * as THREE from './three.module.js';
 import { PALETTES } from './textures.js';
-import { GLTFLoader } from './GLTFLoader.js';
+import { GLTFLoader } from './GLTFLoader.js?v=2';
 import { drawText, textWidth, panel, starBurst } from './pixelui.js';
 
 const rnd=(a,b)=>a+Math.random()*(b-a);
