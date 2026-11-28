@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Fruit Ninja — PS1 Edition</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="bg"></canvas>
+  <canvas id="scene"></canvas>
+  <canvas id="fx"></canvas>
+  <canvas id="ui"></canvas>
+  <div id="flash"></div>
+  <div id="loading">LOADING MODELS…</div>
+  <div id="clickCatcher"></div>
+</div>
+<script type="importmap">
+{"imports":{"three":"./three.module.js"}}
+</script>
+<script type="module" src="game.js?v=31"></script>
+</body>
+</html>

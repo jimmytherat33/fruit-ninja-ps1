@@ -1,0 +1,41 @@
+DRAWING STYLE PROMPT (used for Fruit Ninja PS1 Edition)
+=======================================================
+
+For Gemini image generation of game backgrounds / art:
+
+"Create a wide panoramic pixel art video game background, 16-bit PlayStation 1
+retro style, aspect ratio 16:9. A warm golden sunset over a peaceful fruit
+orchard: layered rolling hills in the distance, fluffy orange and pink clouds
+in a gradient sky, silhouettes of fruit trees along the horizon, soft glowing
+sun. Separate visual depth layers: far sky and clouds at the top, distant
+mountains in the middle, orchard treeline at the bottom. Bright cheerful
+nostalgic inviting colors, chunky pixel art, no characters, no text, no UI,
+no borders."
+
+For procedural code-drawn pixel art (the style used for the sky, UI, intro):
+
+- Work on a tiny internal canvas (320x180) and CSS-scale it up with
+  image-rendering: pixelated. Every shape is drawn with fillRect at integer
+  coordinates with 1-4px "pixels" - no anti-aliasing, no gradients that blur.
+- Sky: horizontal color BANDS (7 steps) from warm amber at the top through
+  coral and magenta to deep purple at the bottom, with ordered dithering
+  (draw every other row in the adjacent band color) to fake a gradient.
+- Sun: blocky circle drawn as stacked horizontal 2px-tall rectangles whose
+  widths follow sqrt(r^2 - y^2), with a pulsing halo ring. It rises and sets
+  on a 60-second cycle, changing the sky palette between day and dusk.
+- Clouds: chunky block clusters (a wide bar + two smaller stacked bars),
+  flat cream with a 2px amber shadow underneath, scrolling at constant speed.
+- Mountains: column-of-4px silhouettes whose heights come from summed sine
+  waves; two depth layers (purple far, brown near) scrolling at 12px/s and
+  26px/s. Ground: solid green strip with 2px grass tufts scrolling at 44px/s.
+- Birds: tiny 2px "v" shapes with a 2-frame flap animation, drifting slowly
+  across the sky and wrapping around the screen edge.
+- Stars: 1px dots that twinkle via a sine threshold, visible only at dusk.
+- Font: hand-built 5x7 bitmap font - each glyph is 7 rows of 5 bits, drawn
+  as fillRect at 1-4px scale with a 1-pixel offset dark drop shadow. Text is
+  uppercase only. Panels are solid dark rectangles with a 2px cream/yellow
+  border and corner pixels; buttons are amber or cream bars with dark borders.
+- Palette: warm and welcoming - ink #2b1a12, cream #fff3d6, amber #f6a63c,
+  deep amber #d96f20, red #d8443f, green #6a9c3c, purple #5a4268.
+- Rule: everything is rectangles on a grid. No smooth curves, no font files,
+  no CSS shadows/blurs - the chunkiness IS the aesthetic.
