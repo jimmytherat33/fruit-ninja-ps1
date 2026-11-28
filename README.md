@@ -1,37 +1,54 @@
 # Fruit Ninja — PS1 Edition
 
-A warm, welcoming fruit-slicing game with PlayStation 1 / pixel-art style graphics.
+[![Play on GitHub Pages](https://img.shields.io/badge/PLAY-NOW-orange?style=for-the-badge&logo=github)](https://jimmytherat33.github.io/fruit-ninja-ps1/)
 
-## Run
+**A warm, welcoming fruit-slicing arcade game with hand-drawn 8-bit pixel art, real textured 3D low-poly fruit, chiptune music, and a street-fighter style intro.**
 
-```
-cd C:\Users\Home\Desktop\test\fruitNinja
+![Menu](screenshots/menu.png)
+
+## Play it
+
+**https://jimmytherat33.github.io/fruit-ninja-ps1/**
+
+Drag your mouse (or finger) to slice fruit. Avoid bombs in Classic mode — you have 3 lives. Zen mode has no timer and no bombs, just relax and slice.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td><img src="screenshots/intro.png" width="480"></td>
+    <td><img src="screenshots/gameplay.png" width="480"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Street-fighter style intro</b></td>
+    <td align="center"><b>Gameplay — textured 3D fruit on a hand-drawn sky</b></td>
+  </tr>
+</table>
+
+## Features
+
+- **Hand-drawn everything** — sky, HUD, menu, intro, NPCs and the 5×7 bitmap font are all drawn in code on a 320×180 canvas. No image-based UI.
+- **Dynamic 8-bit parallax** — banded sunset sky, a sun that rises and sets, twinkling stars, scrolling blocky clouds, flapping birds, two mountain layers, and cute little NPCs strolling along the ground.
+- **Real 3D fruit** — textured low-poly GLB models with 32×32 nearest-neighbor textures so they match the chunky pixel look.
+- **PSX rendering** — internal 480×270 buffer, nearest-neighbor upscale, no texture interpolation, vertex wobble.
+- **Juicy effects** — lightning arcs, juice particles, expanding shockwaves, floating scores, bomb fire trails, a pulsing red glow, hit-stop, triple shockwaves and heavy screen shake on explosions.
+- **Audio** — 8-bit chiptune background music synthesized in WebAudio, Freesound SFX, an OPTIONS screen for Sound FX / Music / volumes, and settings saved to localStorage.
+- **Tetris-style difficulty ramp** — faster throws, double spawns and more bombs as the round goes on.
+- **Progressive combo scoring** with a hand-drawn `N COMBO!` banner.
+
+## Run locally
+
+```bat
+cd fruit-ninja-ps1
 python -m http.server 8790 --bind 127.0.0.1
 ```
 
-Then open `http://127.0.0.1:8790/` in your browser.
+Then open `http://127.0.0.1:8790/`.
 
-## Controls
+## Credits
 
-- **Drag** the mouse (or your finger) across the screen to slice fruit.
-- Avoid **bombs** in Classic mode — you have 3 lives.
-- **Classic**: 60 seconds, score as much as you can.
-- **Zen**: no timer, no bombs, just relax and slice.
+- 3D fruit models from [Poly Pizza](https://poly.pizza) (Poly by Google, jeremy, bobbeh, Jarlan Perez, Quaternius) — CC-BY.
+- Sound effects from [Freesound.org](https://freesound.org) — CC licensed.
+- Three.js (MIT). All art and UI code hand-drawn for this project.
 
-## Tech
-
-- Three.js (vendored) with real textured low-poly GLB models in `models/` (Poly Pizza / Poly by Google, CC-BY), loaded with `GLTFLoader.js`.
-- Models found and downloaded through RemoteFox/Firefox; pixel-art look via nearest-neighbor texture filtering and flat shading.
-- Sound effects (slash, splat, explosion, zap, score, swoosh) are CC-licensed previews from Freesound.org, downloaded via RemoteFox into `audio/` — no spoken watermarks. No voice lines. The combo ding is intentionally quiet (~20% volume).
-- 8-bit chiptune background music synthesized in WebAudio (square/triangle waves, 32-step loop) — no music files.
-- OPTIONS screen on the menu (and "O" button during play): toggles for Sound FX and Music, plus FX/MUS volume levels. Settings persist in localStorage.
-- Slice effects: juice particle bursts, lightning arcs, expanding rings, floating score text; bomb effect: big explosion, shockwave, multiple lightning bolts and screen shake.
-- Street-fighter style "ROUND 1 / YOU vs FRUIT / FIGHT!" intro with announcer banners (Bungee + Black Han Sans fonts).
-- Procedurally drawn 8-bit parallax sky (Mario-style): banded sunset, dynamic rising/setting sun with pulsing halo, scrolling pixel clouds, twinkling night stars, flapping birds, purple mountains, hills, grass and little NPCs strolling along the ground. No image strips — all drawn in code at 320x180 and pixel-scaled.
-- The entire UI (menu, HUD, street-fighter intro, combo, result screen) is hand-drawn on a 320x180 canvas with a custom 5x7 bitmap font — no CSS fonts, no DOM panels. See `drawing_style.txt` for the style prompt.
-- 3D model textures are downscaled to 32x32 with nearest-neighbor sampling so the models match the chunky pixel look.
-- PSX rendering: internal 480x270 buffer upscaled with nearest-neighbor, no texture interpolation, vertex jitter/wobble.
-- Progressive difficulty: faster throws, multiple fruits, more bombs as the round goes on. Voice lines are cooldown-throttled so they don't repeat too often.
-- WebAudio sound effects, procedurally drawn wood backdrop, juice splatter particles and blade trails.
-
-Best score is saved in `localStorage`.
+See [`drawing_style.txt`](drawing_style.txt) for the pixel-art style prompt used to create the look of this game.
